@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101923">
+<title>JARVIS • Private desk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101923;color:#eaf1f6;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}main{max-width:650px;margin:auto;padding:24px 20px 44px;padding-top:max(24px,env(safe-area-inset-top))}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.eyebrow{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#91acbc}.brand{font-size:22px;font-weight:650;letter-spacing:.12em}.tag{border:1px solid #344959;padding:5px 10px;border-radius:30px;color:#abc1cf;font-size:11px}.panel{background:#172532;border:1px solid #2b4050;border-radius:24px;padding:22px;margin-top:20px}.hero{text-align:center;overflow:hidden;background:radial-gradient(ellipse at 50% 20%,#254658 0%,#172532 58%)}.orb{width:118px;height:118px;margin:10px auto 18px;border-radius:50%;border:1px solid #68c5de;background:repeating-radial-gradient(ellipse at 50% 50%,transparent 0 7px,#5ba7c04a 8px 9px,transparent 10px 13px),radial-gradient(circle at 35% 28%,#68c7df,#21516b 42%,#112a3b 75%);box-shadow:0 0 32px #40b8d54d,inset 0 0 18px #83e0fa6b}.live .orb{animation:pulse 2s infinite}@keyframes pulse{50%{box-shadow:0 0 46px #55c9e17a,inset 0 0 22px #83e0fa88}}h1,h2,p{margin:0}h1{font-size:28px;letter-spacing:-.04em}h2{font-size:19px}.muted{color:#a5b7c4;font-size:14px}.hero p{margin-top:7px}button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:13px;padding:12px 16px;background:#253a49;color:#eaf1f6;font-weight:600;min-height:46px}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #75d8ee;outline-offset:2px}.primary{background:#83d8e9;color:#102432}.danger{background:#4d2c35;color:#ffd4d4}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}.actions button{flex:1}.label{display:block;margin:14px 0 5px;color:#b8cbd7;font-size:14px}select,input{border:1px solid #365164;background:#101c27;color:#eaf1f6;border-radius:10px;padding:11px;width:100%;min-width:0}.brief{font-size:21px;line-height:1.45;margin:14px 0;color:#f0f7fa}.log{border-top:1px solid #304555;padding:12px 0}.log:first-child{border-top:0}.log p{margin:4px 0}.small{font-size:13px;padding:7px 11px;min-height:36px}.foot{margin-top:18px;font-size:12px;color:#91a7b6}.hidden{display:none!important}#status{min-height:22px}.pill{display:inline-block;color:#8edbee;font-size:12px;letter-spacing:.08em;text-transform:uppercase}.notice{margin-top:10px;color:#9eb4c3;font-size:13px}.split{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(prefers-reduced-motion:reduce){.live .orb{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<header><div><div class="eyebrow">Personal assistant</div><div class="brand">JARVIS</div></div><span class="tag">Fictional desk</span></header>
+<section class="panel hero" id="hero">
+<div class="orb" aria-hidden="true"></div>
+<div class="eyebrow" id="mode">Standby</div>
+<h1 id="headline">At your service, Sir.</h1>
+<p class="muted" id="status">Start a session to receive briefings.</p>
+<div class="actions" id="standby">
+<button class="primary" id="session">Start session</button>
+<button id="demo">Test call</button>
+</div>
+</section>
+<section class="panel hidden" id="call">
+<div class="pill" id="callState">Incoming briefing</div>
+<p class="brief" id="brief"></p>
+<div class="actions" id="incoming">
+<button class="primary" id="answer">Answer</button>
+<button class="danger" id="decline">Decline</button>
+</div>
+<div class="hidden" id="conversation">
+<div class="actions">
+<button class="primary" data-command="Accept">Accept</button>
+<button data-command="Cancel">Cancel</button>
+<button data-command="Send me the details">Send details</button>
+</div>
+<div class="actions">
+<button id="listen">Speak reply</button>
+<button class="danger" id="hangup">Hang up</button>
+</div>
+<form id="replyForm" class="actions">
+<input id="reply" placeholder="Type a reply…" aria-label="Your reply" style="flex:3">
+<button class="small" type="submit">Send</button>
+</form>
+<p class="notice" id="replyStatus" role="status"></p>
+</div>
+</section>
+<section class="panel">
+<div class="row"><h2>Voicemail &amp; details</h2><button class="small" id="clear">Clear</button></div>
+<div id="inbox"><p class="notice">Your saved briefings will appear here.</p></div>
+</section>
+<section class="panel">
+<h2>Session settings</h2>
+<label class="label" for="interval">Briefing interval</label>
+<select id="interval"><option value="random">Random, 5–10 minutes</option><option value="5">Every 5 minutes</option><option value="10">Every 10 minutes</option><option value="test">Test, every 20 seconds</option></select>
+<label class="label" for="voice">Device voice</label>
+<select id="voice"><option value="">Default voice</option></select>
+<div class="split"><div><label class="label" for="rate">Speaking pace</label><select id="rate"><option value="1">Normal</option><option value="1.12" selected>Brisk</option><option value="1.25">Fast</option></select></div><div><label class="label" for="audio">Speech</label><select id="audio"><option value="on">On</option><option value="off">Off</option></select></div></div>
+<p class="notice">Keep this page open for scheduled briefings. iPhone may suspend timers when locked or in the background. Speech recognition availability depends on your browser and may use an online service.</p>
+</section>
+<p class="foot">Private fictional roleplay. Briefings are assembled locally from varied scenarios. No real meetings, calls, emails, or bookings are made. No paid AI service is used by this page.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const scenarios=[
+ {topic:"Investment",who:["the Meridian capital team","the Northstar investment group","the Aster venture office"],what:["a preliminary funding discussion","a review of the expansion proposal","a strategic investment briefing"],place:["the executive lounge","the boardroom","the private conference suite"]},
+ {topic:"Travel",who:["the aviation desk","your travel coordinator","the flight operations team"],what:["a departure briefing","a revised flight itinerary","an airport meeting"],place:["the executive terminal","the airport lounge","the arrivals conference room"]},
+ {topic:"Operations",who:["the operations director","your chief of staff","the project office"],what:["a project milestone review","a revised quarterly schedule","a supplier meeting"],place:["the main boardroom","the east meeting suite","the executive office"]},
+ {topic:"Partnership",who:["the Atlas partnership team","the Horizon commercial office","the Vale strategy group"],what:["a partnership proposal","a joint venture discussion","a product launch briefing"],place:["the conference suite","the executive lounge","the boardroom"]},
+ {topic:"Finance",who:["the finance director","your finance office","the planning team"],what:["a budget review","a quarterly forecast briefing","an investment allocation review"],place:["the finance suite","the boardroom","the executive office"]}
+];
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+let active=false, timer=null, countdown=null, next=0, current=null, stage="idle", last="", messages=[], recognition=null;
+try{messages=JSON.parse(localStorage.getItem("jarvis-inbox")||"[]");if(!Array.isArray(messages))messages=[]}catch{}
+function save(){try{localStorage.setItem("jarvis-inbox",JSON.stringify(messages.slice(0,60)))}catch{} renderInbox()}
+function speak(text){
+ if($("audio").value==="off"||!("speechSynthesis" in window))return;
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.rate=Number($("rate").value);
+ const voices=speechSynthesis.getVoices();const v=voices.find(v=>v.name===$("voice").value);if(v)u.voice=v;
+ speechSynthesis.speak(u);
+}
+function voices(){if(!("speechSynthesis" in window))return;const sel=$("voice"),old=sel.value;sel.replaceChildren(new Option("Default voice",""));speechSynthesis.getVoices().filter(v=>v.lang.startsWith("en")).forEach(v=>sel.add(new Option(v.name,v.name)));if([...sel.options].some(o=>o.value===old))sel.value=old}
+if("speechSynthesis" in window){voices();speechSynthesis.onvoiceschanged=voices}
+function makeBrief(){
+ let b;
+ for(let i=0;i<12;i++){
+ const s=pick(scenarios),who=pick(s.who),what=pick(s.what),place=pick(s.place),minutes=pick([15,20,30,45,60]);
+ const line=pick([
+ `Sir, ${who} has requested ${what} in ${minutes} minutes. The proposed location is ${place}. Shall I confirm?`,
+ `Sir, I have a request from ${who} for ${what}. They suggest ${place} in ${minutes} minutes. Would you like to accept?`,
+ `Sir, a new update from ${who}. They are proposing ${what} at ${place} in ${minutes} minutes. How would you like to proceed?`,
+ `Sir, ${what} is ready for your review. ${who} proposes ${place} in ${minutes} minutes. Shall I reserve the slot?`
+ ]);
+ b={topic:s.topic,who,what,place,minutes,line};if(line!==last)break;
+ }last=b.line;return b;
+}
+function schedule(){
+ clearTimeout(timer);clearInterval(countdown);if(!active||stage!=="idle")return;
+ const setting=$("interval").value;const ms=setting==="test"?20000:setting==="random"? (300+Math.floor(Math.random()*301))*1000:Number(setting)*60000;
+ next=Date.now()+ms;timer=setTimeout(incomingCall,ms);
+ const tick=()=>{$("status").textContent="Next briefing in "+Math.max(0,Math.ceil((next-Date.now())/1000))+" seconds."};tick();countdown=setInterval(tick,1000);
+}
+function incomingCall(){
+ if(stage!=="idle")return;clearTimeout(timer);clearInterval(countdown);current=makeBrief();stage="ringing";
+ $("hero").classList.add("live");$("mode").textContent="Incoming";$("headline").textContent="Incoming briefing";
+ $("status").textContent="JARVIS • "+current.topic;$("standby").classList.add("hidden");$("call").classList.remove("hidden");
+ $("callState").textContent="Incoming briefing";$("brief").textContent="A new "+current.topic.toLowerCase()+" briefing is waiting.";
+ $("incoming").classList.remove("hidden");$("conversation").classList.add("hidden");$("replyStatus").textContent="";
+}
+function answer(){
+ if(stage!=="ringing")return;stage="talking";$("callState").textContent="Connected";$("mode").textContent="Connected";
+ $("headline").textContent="JARVIS is speaking";$("status").textContent=current.topic+" briefing";
+ $("brief").textContent=current.line;$("incoming").classList.add("hidden");$("conversation").classList.remove("hidden");speak(current.line);
+}
+function command(text){
+ if(stage!=="talking"||!text.trim())return;
+ const t=text.toLowerCase();let response;
+ if(/cancel|decline|reject|no thanks/.test(t))response="Understood, Sir. I have removed the proposed meeting from the fictional schedule.";
+ else if(/send|detail|time|when/.test(t)){response=`Certainly, Sir. The proposed ${current.what} is in ${current.minutes} minutes at ${current.place}. I have saved the details to your inbox.`;addMessage("Meeting details",current.line)}
+ else if(/accept|confirm|yes|reserve|proceed/.test(t))response="Confirmed, Sir. The proposed slot is reserved in your fictional schedule.";
+ else response=pick(["Understood, Sir. Would you like to accept, cancel, or save the details?","Certainly, Sir. I can confirm the slot, cancel it, or save the briefing for you."]);
+ $("brief").textContent=response;speak(response);
+}
+function addMessage(title,body){messages.unshift({title,body,at:new Date().toISOString()});messages=messages.slice(0,60);save()}
+function endCall(missed){
+ if(!current)return;stopListen();
+ const intro=pick(["Sir, a brief follow-up from","Sir, I have a message from","Sir, an update has arrived from"]);
+ const msg=`${intro} ${current.who}. They requested ${current.what} at ${current.place} in ${current.minutes} minutes. The details are available in your inbox.`;
+ addMessage(missed?"Missed briefing":"Voicemail",msg);stage="idle";current=null;
+ if("speechSynthesis" in window)speechSynthesis.cancel();
+ $("hero").classList.remove("live");$("call").classList.add("hidden");$("standby").classList.remove("hidden");
+ $("mode").textContent=active?"Session active":"Standby";$("headline").textContent="At your service, Sir.";
+ $("status").textContent="Briefing saved to voicemail.";if(active)schedule();
+}
+function renderInbox(){
+ const box=$("inbox");box.replaceChildren();
+ if(!messages.length){const p=document.createElement("p");p.className="notice";p.textContent="Your saved briefings will appear here.";box.append(p);return}
+ messages.forEach(m=>{const div=document.createElement("div");div.className="log";const h=document.createElement("strong");h.textContent=m.title+" · "+new Date(m.at).toLocaleString();const p=document.createElement("p");p.textContent=m.body;const b=document.createElement("button");b.className="small";b.textContent="Play message";b.onclick=()=>speak(m.body);div.append(h,p,b);box.append(div)});
+}
+function stopListen(){if(recognition){try{recognition.abort()}catch{} recognition=null}}
+$("listen").onclick=()=>{
+ const R=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!R){$("replyStatus").textContent="Speech recognition is unavailable here. Use the buttons or type a reply.";return}
+ stopListen();if("speechSynthesis" in window)speechSynthesis.cancel();
+ try{const r=new R();recognition=r;r.lang="en-US";r.interimResults=false;
+ r.onresult=e=>{const t=e.results[0][0].transcript;$("replyStatus").textContent="Heard: "+t;command(t)};
+ r.onerror=()=>{$("replyStatus").textContent="Could not use the microphone. Try typing or tapping a button."};
+ r.onend=()=>{recognition=null};r.start();$("replyStatus").textContent="Listening…";
+ }catch{$("replyStatus").textContent="Microphone unavailable. Use a button or type."}
+};
+$("session").onclick=()=>{active=!active;$("session").textContent=active?"Pause session":"Start session";
+ if(active){$("mode").textContent="Session active";schedule()}else{clearTimeout(timer);clearInterval(countdown);$("mode").textContent="Standby";$("status").textContent="Session paused.";if(stage!=="idle")endCall(true)}};
+$("demo").onclick=()=>{incomingCall()};
+$("answer").onclick=answer;$("decline").onclick=()=>endCall(true);$("hangup").onclick=()=>endCall(false);
+document.querySelectorAll("[data-command]").forEach(b=>b.onclick=()=>command(b.dataset.command));
+$("replyForm").onsubmit=e=>{e.preventDefault();command($("reply").value);$("reply").value=""};
+$("interval").onchange=()=>{if(active)schedule()};
+$("clear").onclick=()=>{if(messages.length&&confirm("Clear all saved messages?")){messages=[];save()}};
+renderInbox();
+</script>
+</body>
+</html>
